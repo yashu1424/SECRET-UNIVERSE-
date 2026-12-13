@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SECRET UNIVERSE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+  padding: 28px 16px;
+  background: radial-gradient(circle at top, #4b267c, #211039, #090615);
+}
+
+.container {
+  max-width: 680px;
+  margin: auto;
+}
+
+h1 {
+  letter-spacing: 4px;
+  font-size: 2.5rem;
+}
+
+.tagline {
+  color: #e0c9ff;
+  margin-bottom: 34px;
+}
+
+.card {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(224,201,255,.35);
+  border-radius: 18px;
+  padding: 22px;
+  margin: 18px 0;
+}
+
+h2 {
+  color: #e7cfff;
+}
+
+textarea {
+  width: 100%;
+  min-height: 115px;
+  border: 1px solid #b58ce5;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 12px;
+  border: 0;
+  border-radius: 22px;
+  padding: 11px 22px;
+  background: #d8b7ff;
+  color: #25113d;
+  font-weight: bold;
+  cursor: pointer;
+}box-shadow: 0 0 10px #d8b7ff,
+            0 0 20px #b58ce5;
+transition: 0.3s ease;
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 15px #e7cfff,
+              0 0 30px #d8b7ff,
+              0 0 45px #b58ce5;
+            }
+.dream {
+  text-align: left;
+  background: rgba(10,5,22,.45);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.dream small {
+  display: block;
+  color: #cdb1ed;
+  margin-bottom: 8px;
+}
+
+#message {
+  color: #e8d5ff;
+}
+</style>
+</head>
+
+<body><div id="welcomeScreen">
+  <h1>✨ SECRET UNIVERSE ✨</h1>
+  <p>A little universe where dreams meet magic.</p>
+  <button onclick="enterUniverse()">Enter My Universe 🌙</button>
+</div>
+
+<style>
+#welcomeScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: radial-gradient(circle, #51277d, #090615);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  animation: welcomeGlow 2s infinite alternate;
+}
+
+#welcomeScreen h1 {
+  color: white;
+  text-shadow: 0 0 20px #e7cfff;
+}
+
+#welcomeScreen p {
+  color: #e7cfff;
+}
+
+@keyframes welcomeGlow {
+  from { opacity: 0.85; }
+  to { opacity: 1; }
+}
+</style>
+<div class="stars"></div>
+
+<style>
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, white, transparent),
+    radial-gradient(2px 2px at 40% 80%, white, transparent),
+    radial-gradient(3px 3px at 85% 65%, #e7cfff, transparent),
+    radial-gradient(2px 2px at 15% 75%, white, transparent);
+  background-size: 250px 250px;
+  animation: twinkle 1s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% {          
+     opacity: 0.1;
+  }
+  100%
+    opacity: 1;
+  }  
+  } 
+</style><main class="container">
+
+<h1>✨ SECRET UNIVERSE ✨</h1>
+
+<p class="tagline">
+A little universe where dreams meet magic.
+</p>
+
+<section class="card">
+<h2>🌙 Dream Space</h2>
+
+<p>Write a wish, a dream, or a thought you want to remember.</p>
+
+<textarea id="dreamInput" placeholder="Dear universe..."></textarea>
+
+<br>
+
+<button id="saveButton">Save My Dream ✨</button>
+
+<p id="message"></p>
+</section>
+
+<section class="card">
+<h2>📖 Dream Journal</h2>
+<div id="dreamList"></div>
+</section>
+
+<section class="card">
+  <h2>🎵 Galaxy Music</h2>
+
+  <p>Choose your favourite dreamy music!</p>
+
+  <input type="file" id="musicFile" accept="audio/*">
+
+  <br><br>
+
+  <audio id="galaxyMusic" controls></audio>
+</section>
+
+<script>
+const musicFile = document.getElementById("musicFile");
+const galaxyMusic = document.getElementById("galaxyMusic");
+
+musicFile.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (file) {
+    galaxyMusic.src = URL.createObjectURL(file);
+    galaxyMusic.play();
+  }
+});
+</script>
+<h2>🎁 Surprise Box</h2>
+
+<p id="surpriseText">}
+A little magic is waiting for you...
+</p>
+
+<button id="surpriseButton">Open Surprise</button>
+</section>
+
+</main>
+<script>
+
+const input = document.getElementById("dreamInput");
+const list = document.getElementById("dreamList");
+const message = document.getElementById("message");
+
+function getDreams() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("secretUniverseDreams") || "[]"
+    );
+  } catch (error) {
+    return [];
+  }
+}
+
+function showDreams() {
+
+  const dreams = getDreams();
+  list.innerHTML = "";
+
+  if (dreams.length === 0) {
+    list.textContent = "Your saved dreams will appear here. 🌟";
+    return;
+  }
+
+  dreams.forEach((dream, index) => {
+
+    const card = document.createElement("div");
+    card.className = "dream";
+
+    const date = document.createElement("small");
+    date.textContent = dream.date;
+
+    const words = document.createElement("p");
+    words.textContent = dream.text;
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+
+    remove.addEventListener("click", () => {
+
+      const updated = getDreams();
+      updated.splice(index, 1);
+
+      localStorage.setItem(
+        "secretUniverseDreams",
+        JSON.stringify(updated)
+      );
+
+      showDreams();
+    });
+
+    card.append(date, words, remove);
+    list.appendChild(card);
+
+  });
+}
+
+document.getElementById("saveButton")
+.addEventListener("click", () => {
+
+  const text = input.value.trim();
+
+  if (!text) {
+    message.textContent = "Write a little dream first. 🌙";
+    return;
+  }
+
+  const dreams = getDreams();
+
+  dreams.unshift({
+    text: text,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    "secretUniverseDreams",
+    JSON.stringify(dreams)
+  );
+
+  input.value = "";
+  message.textContent = "Your dream has been saved! ✨";
+
+  showDreams();
+});
+
+const surprises = [
+  "Your ideas can take you to wonderful places. ✨",
+  "Every big dream begins with one small step. 🌙",
+  "Keep a little room for magic in your day. 💜",
+  "You are allowed to imagine something amazing. ⭐"
+];
+
+document.getElementById("surpriseButton")
+.addEventListener("click", () => {
+
+  const randomIndex = Math.floor(
+    Math.random() * surprises.length
+  );
+
+  document.getElementById("surpriseText")
+  .textContent = surprises[randomIndex];
+
+});
+
+showDreams();
+</script>
+<style>
+.floating-sparkle {
+  position: fixed; top:0;
+  color: #f5d9ff;
+  font-size: 20px;
+  pointer-events: none;
+  z-index: 5;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+<script>
+for (let i = 0; i < 20; i++) {
+  const sparkle = document.createElement("div");
+
+  sparkle.className = "floating-sparkle";
+  sparkle.textContent = "✦";
+
+  sparkle.style.left = Math.random() * 100 + "vw";
+  sparkle.style.animationDelay = Math.random() * 5 + "s";
+  sparkle.style.animationDuration =
+    (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(sparkle);
+}
+function enterUniverse() {
+  const screen = document.getElementById("welcomeScreen");
+
+  screen.style.transition = "opacity 1.5s ease";
+  screen.style.opacity = "0";
+
+  setTimeout(() => {
+    screen.style.display = "none";
+  }, 1500);
+}
+
+</script>
+<style>
+.sparkle-trail {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2000;
+  color: #f5d9ff;
+  font-size: 18px;
+  animation: sparkleFade 0.8s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(180deg);
+  }
+}
+</style>
+
+<script>
+document.addEventListener("pointermove", function(event) {
+  const sparkle = document.createElement("span");
+
+  sparkle.className = "sparkle-trail";
+  sparkle.textContent = "✦";
+
+  sparkle.style.left = event.clientX + "px";
+  sparkle.style.top = event.clientY + "px";
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 800);
+});
+</script>
+</body>
+</html>
